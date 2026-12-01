@@ -43,15 +43,52 @@ def read_batch_file(filepath):
 
 
 
+
 def validate_line(line):
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
-    pass
+    """Return valid transaction data or a specific error reason."""
+
+    if not line.strip():
+        return None, "Blank line"
+
+    parts = line.split(",")
+    command = parts[0].strip().upper()
+
+    if command not in ["ADD", "REMOVE", "SEARCH"]:
+        return None, "Invalid command"
+
+    expected = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
+
+    if len(parts) != expected[command]:
+        return None, "Incorrect number of fields"
+
+    name = parts[1].strip()
+
+    if not name:
+        return None, "Missing item name"
+
+    if command == "SEARCH":
+        return (command, name, None, None), None
+
+    if not parts[2].strip():
+        return None, "Missing quantity"
+
+    try:
+        quantity = int(parts[2].strip())
+    except ValueError:
+        return None, "Invalid quantity"
+
+    if quantity <= 0:
+        return None, "Quantity must be positive"
+
+    category = None
+
+    if command == "ADD":
+        category = parts[3].strip()
+        if not category:
+            return None, "Missing category"
+
+    return (command, name, quantity, category), None
+
 
 
 def process_transactions(lines):
@@ -100,3 +137,4 @@ print("First three lines:", lines[:3])
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
+
