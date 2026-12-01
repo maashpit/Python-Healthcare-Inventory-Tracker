@@ -156,11 +156,24 @@ def export_to_json(items, filepath="inventory.json"):
     pass
 
 
+
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Display all supplies and low-stock items by category."""
+
+    print("\n--- ALL SUPPLIES ---")
+
+    for item in items:
+        print(f"{item.name}: {item.quantity} ({item.category})")
+
+    print("\n--- LOW STOCK BY CATEGORY ---")
+
+    for category in ["Equipment", "Medication", "PPE", "Wound Care"]:
+        print(f"\n{category}:")
+
+        for item in items:
+            if item.category == category and item.is_low_stock():
+                print(f"{item.name}: {item.quantity}")
+
 
 # ERROR/EDGECASE COUNTER
 def summarize_errors(issues):
