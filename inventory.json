@@ -1,0 +1,184 @@
+[
+    {
+        "name": "Nitrile Exam Gloves (M)",
+        "category": "PPE",
+        "quantity": 60,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Nitrile Exam Gloves (L)",
+        "category": "PPE",
+        "quantity": 58,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Surgical Face Masks",
+        "category": "PPE",
+        "quantity": 63,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Gauze Pads 4x4",
+        "category": "Wound Care",
+        "quantity": 42,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Adhesive Bandages",
+        "category": "Wound Care",
+        "quantity": 47,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Alcohol Prep Pads",
+        "category": "Wound Care",
+        "quantity": 78,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Disposable Syringes 3mL",
+        "category": "Equipment",
+        "quantity": 68,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Saline Solution 500mL",
+        "category": "Medication",
+        "quantity": 72,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Digital Thermometers",
+        "category": "Equipment",
+        "quantity": 123,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Blood Pressure Cuffs",
+        "category": "Equipment",
+        "quantity": 0,
+        "low_stock_threshold": 10,
+        "low_stock": true
+    },
+    {
+        "name": "Cotton Balls",
+        "category": "Wound Care",
+        "quantity": 88,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Medical Tape",
+        "category": "Wound Care",
+        "quantity": 65,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Tongue Depressors",
+        "category": "Equipment",
+        "quantity": 94,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Hand Sanitizer 8oz",
+        "category": "PPE",
+        "quantity": 90,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Disposable Gowns",
+        "category": "PPE",
+        "quantity": 98,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Sharps Containers",
+        "category": "Equipment",
+        "quantity": 114,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Elastic Bandages",
+        "category": "Wound Care",
+        "quantity": 1,
+        "low_stock_threshold": 10,
+        "low_stock": true
+    },
+    {
+        "name": "Ibuprofen 200mg",
+        "category": "Medication",
+        "quantity": 29,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Acetaminophen 500mg",
+        "category": "Medication",
+        "quantity": 45,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Antiseptic Wipes",
+        "category": "Wound Care",
+        "quantity": 48,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Urine Test Strips",
+        "category": "Equipment",
+        "quantity": 81,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Pulse Oximeters",
+        "category": "Equipment",
+        "quantity": 44,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Face Shields",
+        "category": "PPE",
+        "quantity": 59,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Cotton Swabs",
+        "category": "Wound Care",
+        "quantity": 17,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Compression Stockings",
+        "category": "Wound Care",
+        "quantity": 86,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    },
+    {
+        "name": "Latex-Free Tourniquets",
+        "category": "Equipment",
+        "quantity": 59,
+        "low_stock_threshold": 10,
+        "low_stock": false
+    }
+]
