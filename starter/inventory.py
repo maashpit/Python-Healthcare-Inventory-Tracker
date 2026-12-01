@@ -91,19 +91,62 @@ def validate_line(line):
 
 
 
+
 def process_transactions(lines):
-    """TODO: write your own docstring."""
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    pass
+    """Process transactions and record errors."""
+
+    items = []
+    issues = []
+
+    for line_number, line in enumerate(lines, start=1):
+        data, error = validate_line(line)
+
+        if error:
+            issues.append(error)
+            print(f"SKIPPED line {line_number}: {error}")
+            continue
+
+        command, name, quantity, category = data
+        item = find_item(items, name)
+
+        if command == "ADD":
+            if item is None:
+                items.append(HealthcareSupply(name, category, quantity))
+            elif item.category.lower() != category.lower():
+                error = "Conflicting category"
+            else:
+                item.quantity += quantity
+
+        elif command == "REMOVE":
+            if item is None:
+                error = "Item not found"
+            elif quantity > item.quantity:
+                error = "Not enough stock"
+            else:
+                item.quantity -= quantity
+
+        elif command == "SEARCH":
+            if item is None:
+                print(f"SEARCH: {name} not found")
+            else:
+                print(f"SEARCH: {item.name}, {item.quantity} units")
+
+        if error:
+            issues.append(error)
+            print(f"SKIPPED line {line_number}: {error}")
+
+    return items, issues
+
 
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
-    # TODO: implement
-    pass
+    """Find a healthcare supply item by name."""
+
+    for item in items:
+        if item.name.lower() == name.strip().lower():
+            return item
+
+    return None
 
 
 def export_to_json(items, filepath="inventory.json"):
@@ -131,10 +174,12 @@ def summarize_errors(issues):
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("data/healthcare_transactions.txt")
 
-print("Total transactions:", len(lines))
-print("First three lines:", lines[:3])
+items, issues = process_transactions(lines)
 
-items = process_transactions(lines)
+print("Total unique supplies:", len(items))
+
+summarize_errors(issues)
+
 print_summary(items)
 export_to_json(items)
 
