@@ -197,7 +197,8 @@ def summarize_errors(issues):
     for reason, count in counts.items():
         print(f"{reason}: {count}")
 
-# TODO: point this at the data file for the scenario you chose.
+## PROCESSING - RUN BLOCK
+
 lines = read_batch_file("data/healthcare_transactions.txt")
 
 items, issues = process_transactions(lines)

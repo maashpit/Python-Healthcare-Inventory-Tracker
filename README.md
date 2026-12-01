@@ -1,118 +1,106 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Healthcare Inventory Tracker
 
-**Replace this README before submitting your final project with:**
+A Python-based inventory management tool that processes healthcare supply transactions, identifies errors, tracks available inventory, and flags low-stock supplies for a simulated community healthcare clinic.
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
+## Business Scenario
 
-Write it for an employer who has never seen this assignment.
+This project focuses on a fictional community healthcare clinic where Priya, the supply coordinator, needs to monitor inventory across four categories: Equipment, Medication, PPE, and Wound Care.
 
----
+Running out of supplies during an appointment can disrupt patient care. Priya needs to know which supplies are running low and when transaction records contain errors that could affect inventory counts.
 
-## Setup
+The project uses a simulated dataset containing 430 transactions.
 
-### 1. Start in a new folder
+## What It Does
 
-Work in a folder that is **not** inside an existing git repo. Check with:
+The program reads and processes three types of transactions:
+
+- **ADD:** Adds new supplies or increases existing quantities.
+- **REMOVE:** Subtracts supplies from inventory when enough stock is available.
+- **SEARCH:** Looks up a supply and reports its current quantity.
+
+Before processing a transaction, the program validates its information. Invalid transactions are skipped with a specific error message rather than silently changing inventory counts.
+
+The program also:
+
+- Tracks supplies using a custom `HealthcareSupply` class.
+- Handles errors such as missing quantities, invalid commands, and insufficient stock.
+- Generates an inventory summary.
+- Identifies low-stock supplies by category.
+- Exports inventory records to `inventory.json`.
+
+## Findings
+
+After processing the 430-line dataset, my program reported:
+
+| Metric | Result |
+|---|---|
+| Transaction lines processed | 430 |
+| Unique supplies tracked | 26 |
+| Rejected transactions | 23 |
+| Error categories identified | 8 |
+| Rejected removals due to insufficient stock | 12 |
+| Low-stock supplies | 2 |
+
+### Supplies Requiring Attention
+
+| Supply | Category | Remaining Quantity |
+|---|---|---|
+| Blood Pressure Cuffs | Equipment | 0 |
+| Elastic Bandages | Wound Care | 1 |
+
+One finding that stood out was the **12 rejected REMOVE transactions** where the requested quantity exceeded the available stock.
+
+Rejecting these transactions prevents the program from creating negative inventory counts. However, it doesn't necessarily mean those supplies weren't physically used.
+
+This highlights an important limitation: the program can enforce inventory rules, but the transaction records alone cannot confirm what's physically available in a clinic.
+
+## Key Decisions
+
+### Object-Oriented Design
+
+I created a `HealthcareSupply` class with four attributes:
+
+- `name`: Identifies each supply.
+- `category`: Organizes supplies by type.
+- `quantity`: Tracks the recorded amount available.
+- `low_stock_threshold`: Defines when a supply should be flagged.
+
+The `is_low_stock()` method checks whether an item's quantity falls below its threshold.
+
+### Inventory Assumptions
+
+For this project, I defined low stock as **fewer than 10 units**.
+
+I made the threshold configurable for individual supply objects because different supplies may require different stocking levels.
+
+I also chose to reject transactions containing incorrect information rather than guess the intended values. This helps preserve the reliability of the recorded inventory.
+
+### Search Approach and Big-O
+
+My `find_item()` function uses a linear search with **O(n)** time complexity.
+
+It checks supply objects one at a time until it finds a matching name. This approach is straightforward for the 26 supplies in my dataset, but searching a much larger inventory could benefit from a dictionary lookup.
+
+## How to Run
+
+**Requirements:** Python 3. No external packages are required.
+
+From the repository's root directory, run:
 
 ```bash
-git status
+python3 analysis/inventory.py
 ```
 
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
+The program prints transaction errors, the inventory summary, and low-stock supplies.
 
-### 2. Use the template, not Fork
+It also creates or updates `inventory.json` with the final inventory records.
 
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
+## Reflection
 
-### 3. Clone your new repo
+This project helped me better understand:
 
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
+- **Data validation:** A program running successfully doesn't automatically mean its data is accurate. I learned to consider what happens when information is missing or incorrect.
+- **Modular programming:** Separating validation, processing, searching, and exporting into individual functions made my program easier to understand and test.
+- **Future improvements:** I'd explore item-specific low-stock thresholds, more efficient searches for larger datasets, and a process for reviewing rejected transactions.
 
-```bash
-git clone <the URL you copied>
-cd <your-repo-name>
-```
-
-### 4. Check `.gitignore`
-
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
-
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
-
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
-
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
-
-### 5. Put your name on the LICENSE
-
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
-
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
-
-## The project
-
-- Pick your stakeholder in `PROJECT_OVERVIEW.md` **and delete the other 3 data
-  files in `data/`**.
-- Open `CHECKLIST_RUBRIC.md`. The MVP checklist at the top is the
-  minimum to pass (it's also in the LMS), then Above & Beyond, then a
-  day-by-day plan, and the rubric at the bottom.
-- Write your code in `starter/inventory.py` and your reflection in
-  `starter/REFLECTION.md`.
-- Run your script from the repo's **top folder**, not from inside
-  `starter/`, or Python won't find `data/`:
-
-  ```bash
-  python3 starter/inventory.py
-  ```
-
-- Commit as you go, not all at the end.
-
-## Before you submit
-
-Your final repo is for employers, not for school. Before your final push:
-
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
-
-  ```bash
-  git mv starter analysis
-  ```
-
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+For a detailed explanation of my assumptions, edge cases, testing, and technical decisions, see [Project Reflection](analysis/REFLECTION.md).
