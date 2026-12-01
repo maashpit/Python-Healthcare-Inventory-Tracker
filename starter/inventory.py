@@ -10,27 +10,22 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
+from collections import Counter
 
 
-class YourInventoryItem:
-    """
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
 
-    def __init__(self):
-        # TODO: add your own parameters (self, plus each attribute you're
-        # tracking) and store each one as self.whatever = whatever.
-        pass
+class HealthcareSupply:
+    """Represent a clinic supply and track its inventory."""
+
+    def __init__(self, name, category, quantity, low_stock_threshold=10):
+        self.name = name
+        self.category = category
+        self.quantity = quantity
+        self.low_stock_threshold = low_stock_threshold
 
     def is_low_stock(self):
-        """TODO: write your own docstring."""
-        # TODO: return True or False. Your stakeholder didn't say what
-        # "low" means, so decide, and write down the assumption in
-        # REFLECTION.md's "Assumptions" section.
-        pass
+        """Return True if the supply quantity is below its threshold."""
+        return self.quantity < self.low_stock_threshold
 
 
 def read_batch_file(filepath):
@@ -41,8 +36,11 @@ def read_batch_file(filepath):
     ones you write below: what the function does, what it takes, and what
     it returns.
     """
-    # TODO: implement
-    pass
+    with open(filepath, "r") as file:
+        lines = file.read().splitlines()
+
+    return lines
+
 
 
 def validate_line(line):
@@ -84,9 +82,21 @@ def print_summary(items):
     # anything.
     pass
 
+# ERROR/EDGECASE COUNTER
+def summarize_errors(issues):
+    """Count and display each type of transaction error."""
+
+    counts = Counter(issues)
+
+    for reason, count in counts.items():
+        print(f"{reason}: {count}")
 
 # TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
+lines = read_batch_file("data/healthcare_transactions.txt")
+
+print("Total transactions:", len(lines))
+print("First three lines:", lines[:3])
+
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
