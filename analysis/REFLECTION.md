@@ -12,15 +12,17 @@
 
 **How I'd check:** I'll review the rejected transactions in the dataset and test whether any of them change the inventory. I can verify that my code follows its rules, but I can't confirm whether the recorded quantities reflect a clinic's actual supplies because this is a fictional dataset.
 
-### QAR 2: Low-Stock Thresholds
+### QAR 2: Low-Stock Thresholds and Priority
 
-**Question:** Should every healthcare supply have the same low-stock threshold, or should that depend on how frequently it's used?
+**Question:** Should every healthcare supply use the same low-stock threshold, or should the warning depend on how the supply is used and the consequences of running out?
 
-**Assumption:** For this project, I'll consider anything below 10 units to be low stock. I've also designed my class to support different thresholds for individual supplies.
+**Assumption:** I started with fewer than 10 units as the default low-stock rule. After looking at the supplies more closely, I added `SUPPLY_POLICIES` so certain items can have their own thresholds and a restocking priority: Critical, High, or Routine. Supplies without a custom policy still default to Routine with a threshold of 10.
 
-**Risk:** Not every supply is used at the same rate. Having 10 gloves available could be a more immediate concern than having 10 of a supply that's rarely needed. Using one threshold for everything could cause the program to overlook shortages or flag items unnecessarily.
+**Risk:** The priorities and thresholds are assumptions for a fictional clinic, not medical standards. A supply might be used faster than expected, or its importance could depend on the services the clinic provides. A warning can help prioritize restocking, but it doesn't prove that the clinic is prepared for every patient situation.
 
-**How I'd check:** I'll compare the quantities being removed across different supplies and look at how often they are used in the dataset. This could help me evaluate the rule for the simulated inventory, but it wouldn't establish what a real clinic needs.
+**How I checked:** I reran the same 430-line dataset and compared the low-stock report with the inventory quantities and policy thresholds. The updated report flagged **8 supplies**: 1 Critical (gauze pads), 4 High (blood pressure cuffs, both glove sizes, and surgical masks), and 3 Routine (ibuprofen, acetaminophen, and elastic bandages). I also checked that all 26 records in `inventory.json` contain `priority` and `alert_status`. These checks confirm the rules are applied consistently, not that the rules are clinically validated.
+
+**Why I made the change:** A supply's priority and its stock status answer different questions. `is_low_stock()` checks whether stock is below its threshold; `alert_status()` explains how the shortage should be presented based on the assigned priority. The priority rules change the alerts, not the recorded quantities or which transactions get rejected.
 
 ## The 3+ edge cases you found and handled
 
