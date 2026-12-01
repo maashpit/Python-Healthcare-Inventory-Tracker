@@ -12,7 +12,7 @@ Before your final push you'll rename this folder to analysis/.
 import json
 from collections import Counter
 
-
+## CREATING THE CLASS
 
 class HealthcareSupply:
     """Represent a clinic supply and track its inventory."""
@@ -42,7 +42,7 @@ def read_batch_file(filepath):
     return lines
 
 
-
+## VALIDATING
 
 def validate_line(line):
     """Return valid transaction data or a specific error reason."""
@@ -90,7 +90,7 @@ def validate_line(line):
     return (command, name, quantity, category), None
 
 
-
+## PROCESSING
 
 def process_transactions(lines):
     """Process transactions and record errors."""
@@ -149,11 +149,24 @@ def find_item(items, name):
     return None
 
 
+
+
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
+    """Save healthcare inventory data to a JSON file."""
+
+    records = []
+
+    for item in items:
+        records.append({
+            "name": item.name,
+            "category": item.category,
+            "quantity": item.quantity,
+            "low_stock_threshold": item.low_stock_threshold,
+            "low_stock": item.is_low_stock()
+        })
+
+    with open(filepath, "w") as file:
+        json.dump(records, file, indent=4)
 
 
 
