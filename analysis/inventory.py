@@ -6,7 +6,7 @@ class for one inventory item, based on what *your* stakeholder needs.
 There's no single right set of attributes, and that's on purpose.
 
 Run it from your repo's top folder (not from inside this folder):
-    python3 starter/inventory.py
+    python3 analysis/inventory.py
 Before your final push you'll rename this folder to analysis/.
 """
 import json
