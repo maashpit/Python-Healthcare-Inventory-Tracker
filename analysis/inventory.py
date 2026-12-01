@@ -12,20 +12,60 @@ Before your final push you'll rename this folder to analysis/.
 import json
 from collections import Counter
 
+
+
+SUPPLY_POLICIES = {
+    # Critical - Important for responding to serious conditions
+    "gauze pads 4x4": ("Critical", 50),
+    "pulse oximeters": ("Critical", 5),
+
+    # High - Important for patient care and regular assessments
+    "blood pressure cuffs": ("High", 2),
+    "nitrile exam gloves (m)": ("High", 75),
+    "nitrile exam gloves (l)": ("High", 75),
+    "surgical face masks": ("High", 75),
+
+    # Routine - Monitored, but typically less urgent to restock
+    "ibuprofen 200mg": ("Routine", 50),
+    "acetaminophen 500mg": ("Routine", 50),
+    "disposable gowns": ("Routine", 50),
+    "face shields": ("Routine", 20),
+    "hand sanitizer 8oz": ("Routine", 40)
+}
+
 ## CREATING THE CLASS
+
 
 class HealthcareSupply:
     """Represent a clinic supply and track its inventory."""
 
-    def __init__(self, name, category, quantity, low_stock_threshold=10):
+    def __init__(self, name, category, quantity,
+                 low_stock_threshold=10, priority="Routine"):
+        """Store the supply's information and restocking policy."""
         self.name = name
         self.category = category
         self.quantity = quantity
         self.low_stock_threshold = low_stock_threshold
+        self.priority = priority
 
     def is_low_stock(self):
-        """Return True if the supply quantity is below its threshold."""
+        """Return True if quantity is below the stock threshold."""
         return self.quantity < self.low_stock_threshold
+
+    def alert_status(self):
+        """Return an inventory alert based on stock and priority."""
+
+        if not self.is_low_stock():
+            return "OK"
+
+        if self.priority == "Critical":
+            return "CRITICAL - LOW STOCK"
+
+        if self.priority == "High":
+            return "HIGH PRIORITY - LOW STOCK"
+
+        return "ROUTINE - LOW STOCK"
+
 
 
 def read_batch_file(filepath):
@@ -92,6 +132,7 @@ def validate_line(line):
 
 ## PROCESSING
 
+
 def process_transactions(lines):
     """Process transactions and record errors."""
 
@@ -111,9 +152,17 @@ def process_transactions(lines):
 
         if command == "ADD":
             if item is None:
-                items.append(HealthcareSupply(name, category, quantity))
+                priority, threshold = SUPPLY_POLICIES.get(
+                    name.lower(), ("Routine", 10)
+                )
+
+                items.append(
+                    HealthcareSupply(name, category, quantity, threshold, priority)
+                )
+
             elif item.category.lower() != category.lower():
                 error = "Conflicting category"
+
             else:
                 item.quantity += quantity
 
@@ -138,17 +187,6 @@ def process_transactions(lines):
     return items, issues
 
 
-
-def find_item(items, name):
-    """Find a healthcare supply item by name."""
-
-    for item in items:
-        if item.name.lower() == name.strip().lower():
-            return item
-
-    return None
-
-
 ## EXPORTING
 
 def export_to_json(items, filepath="inventory.json"):
@@ -162,11 +200,14 @@ def export_to_json(items, filepath="inventory.json"):
             "category": item.category,
             "quantity": item.quantity,
             "low_stock_threshold": item.low_stock_threshold,
-            "low_stock": item.is_low_stock()
+            "low_stock": item.is_low_stock(),
+            "priority": item.priority,
+            "alert_status": item.alert_status()
         })
 
     with open(filepath, "w") as file:
         json.dump(records, file, indent=4)
+
 
 
 
@@ -185,8 +226,7 @@ def print_summary(items):
 
         for item in items:
             if item.category == category and item.is_low_stock():
-                print(f"{item.name}: {item.quantity}")
-
+                print(f"{item.name}: {item.quantity} ({item.alert_status()})")
 
 # ERROR/EDGECASE COUNTER
 def summarize_errors(issues):
@@ -196,6 +236,15 @@ def summarize_errors(issues):
 
     for reason, count in counts.items():
         print(f"{reason}: {count}")
+
+def find_item(items, name):
+    """Find a healthcare supply item by name."""
+
+    for item in items:
+        if item.name.lower() == name.strip().lower():
+            return item
+
+    return None
 
 ## PROCESSING - RUN BLOCK
 
